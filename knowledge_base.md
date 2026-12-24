@@ -33,7 +33,7 @@
 
 
 ## Safety
-- Only SELECT query is allowed.
+- Only SELECT query is allowed..
 - Never use DELETE, DROP, UPDATE or INSERT.
 
 ## Rules- 
