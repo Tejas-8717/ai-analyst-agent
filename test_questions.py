@@ -1,34 +1,21 @@
-from agent import answer
-
-# (question, values that must appear in the result)
-TESTS = [
-    ("How many total seats?", [542]),
-    ("How many women winners?", [74]),
-    ("What is the women percentage?", [13.7]),
-    ("Which party won the most seats overall, and how many?", ["BJP", 239]),
-    ("Which party won the most seats in Maharashtra, and how many?", ["INC", 13]),
-    ("Which constituency had the closest fight, and by what margin?", ["Mumbai North West", 48]),
-    ("Which constituency had the highest margin, and what was it?", ["Indore", 1175092]),
-    ("How many SC and ST seats are there?", [84, 47]),
-]
-
-
-def found(expected, cells):
-    if isinstance(expected, str):
-        return any(str(c).lower() == expected.lower() for c in cells)
-    return any(isinstance(c, (int, float)) and round(c, 1) == expected for c in cells)
-
-
-passed = 0
-for question, expected in TESTS:
-    sql, result = answer(question)
-    # tolist() turns database numbers into normal Python numbers
-    cells = [] if isinstance(result, str) else [c for row in result.values.tolist() for c in row]
-    ok = all(found(value, cells) for value in expected)
-    passed += ok
-    print("PASS" if ok else "FAIL", question)
-    if not ok:
-        print("   SQL:", sql)
-        print("   Got:", result)
-
-print(f"\n{passed}/{len(TESTS)} passed")
+TEJAS@LAPTOP-31DB2MQ1 UCRT64 ~/Desktop/ai-analyst-agent/ai-analyst-agent (kartik)
+$ git switch main
+git pull origin main
+error: Your local changes to the following files would be overwritten by checkout:
+        agent.py
+Please commit your changes or stash them before you switch branches.
+Aborting
+remote: Enumerating objects: 20, done.
+remote: Counting objects: 100% (18/18), done.
+remote: Compressing objects: 100% (14/14), done.
+remote: Total 14 (delta 6), reused 0 (delta 0), pack-reused 0 (from 0)
+Unpacking objects: 100% (14/14), 7.16 KiB | 174.00 KiB/s, done.
+From https://github.com/Tejas-8717/ai-analyst-agent
+ * branch            main       -> FETCH_HEAD
+   58a3b31..774e243  main       -> origin/main
+warning: in the working copy of 'agent.py', LF will be replaced by CRLF the next time Git touches it
+error: Your local changes to the following files would be overwritten by merge:
+        agent.py
+Please commit your changes or stash them before you merge.
+Aborting
+Merge with strategy ort failed.
